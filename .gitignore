@@ -1,0 +1,15 @@
+# Your keys, your profile and everything Rey has saved. Never commit this folder.
+.rey/
+.env*
+
+# Installed packages and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
