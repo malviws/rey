@@ -3,7 +3,7 @@ import { localDateKey } from '../dates';
 import { hotLeads, repliesOwed } from './leadsHot';
 import { coldLeads, newAndClosed, warmLeads } from './leadsQuiet';
 import { calderPine, otherMeetings, quillstone } from './meetingsAhead';
-import { bramblewood, closedDeals, juniperLane } from './meetingsPast';
+import { closedDeals, ellerwick, juniperLane } from './meetingsPast';
 import { otherActivity, overviewAnswers } from './overview';
 import { World } from './world';
 
@@ -12,7 +12,7 @@ function build(now: Date): World {
   quillstone(w);
   calderPine(w);
   otherMeetings(w);
-  bramblewood(w);
+  ellerwick(w);
   juniperLane(w);
   repliesOwed(w);
   hotLeads(w);

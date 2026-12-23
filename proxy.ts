@@ -16,5 +16,6 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
+  // All but Rey's program files, which hold no data.
   matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };

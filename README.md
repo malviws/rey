@@ -159,7 +159,7 @@ Rey has no login. It only answers on this computer, so nobody on your network ca
 
 ## For developers
 
-Next.js 16, TypeScript and Tailwind. `npm run dev` starts it with live reload, `npm run typecheck` checks the types. After changing the code, run `npm run build` before `npm start`.
+Next.js 16, TypeScript and Tailwind. `npm run dev` starts it with live reload (Next.js may then ask registry.npmjs.org for its newest version), `npm run typecheck` checks the types. After changing the code, run `npm run build` before `npm start`.
 
 - `lib/config.ts` is the only place that reads settings.
 - The email templates are in `lib/templates.ts`, the scoring rule is in `lib/score.ts`, and each prompt is next to the feature it belongs to in `lib/`.

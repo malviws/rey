@@ -3,8 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
 
-  // No instruction files for coding agents in this folder, and no question to
-  // npm about newer versions when Rey starts for the first time.
+  // Next.js leaves no notes for developers in this folder, and it doesn't ask npm
+  // about upgrades when Rey starts for the first time.
   agentRules: false,
   experimental: { agentUpgrade: false },
 

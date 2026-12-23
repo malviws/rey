@@ -2,11 +2,11 @@ import type { World } from './world';
 
 /** Accounts with a recent meeting, a customer, and a lost deal. */
 
-export function bramblewood(w: World): void {
+export function ellerwick(w: World): void {
   const c = w.clock;
   const co = w.company({
-    name: 'Bramblewood Care Homes',
-    domain: 'bramblewood.example',
+    name: 'Ellerwick Care Homes',
+    domain: 'ellerwick.example',
     country: 'United Kingdom',
     city: 'York',
     industry: 'Health care',
@@ -14,9 +14,9 @@ export function bramblewood(w: World): void {
     about: '11 care homes in Yorkshire. About 640 people work in shifts, day and night.',
     lifecycle: 'opportunity',
   });
-  const helen = w.name('bramblewood-helen', w.person(co, 'Helen Ashdown', 'HR Director', '+44 1632 960271'));
-  const femi = w.person(co, 'Femi Adeyemi', 'Manager, Ashgrove House', '+44 1632 960274');
-  const lead = w.name('bramblewood', w.lead(helen, 'qualified', c.today(200, 3)));
+  const helen = w.name('ellerwick-helen', w.person(co, 'Helen Ashdown', 'HR Director', '+44 1632 960271'));
+  const femi = w.person(co, 'Femi Adeyemi', 'Manager, Wrengarth House', '+44 1632 960274');
+  const lead = w.name('ellerwick', w.lead(helen, 'qualified', c.today(200, 3)));
 
   const first = c.ago(22, '09:30');
   const call = c.ago(15, '11:00');
@@ -36,7 +36,7 @@ A care home can't leave a night shift open. So somebody calls an agency, and the
 
 At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Open shifts go to your own people first, across all homes.
 
-Who decides at Bramblewood when an agency is called?`,
+Who decides at Ellerwick when an agency is called?`,
     { opened: c.ago(21, '07:30') }
   );
   w.call(
@@ -44,7 +44,7 @@ Who decides at Bramblewood when an agency is called?`,
     call,
     22,
     'Call with Helen Ashdown',
-    'Agency nurses cost about £31,000 a month. Every home plans four weeks ahead on paper. At least one registered nurse per shift is required. Rosterlane was looked at two years ago, too complicated for the care staff. Femi Adeyemi runs Ashgrove House and is her most critical manager. She wants him in the demo.'
+    'Agency nurses cost about £31,000 a month. Every home plans four weeks ahead on paper. At least one registered nurse per shift is required. Rosterlane was looked at two years ago, too complicated for the care staff. Femi Adeyemi runs Wrengarth House and is her most critical manager. She wants him in the demo.'
   );
   w.sent(
     helen,
@@ -54,7 +54,7 @@ Who decides at Bramblewood when an agency is called?`,
 
 You called Femi your most critical manager. Then he should have the keyboard in the demo and not me.
 
-We prepare one week in Ashgrove House: a nurse is missing on Thursday night, and two carers are new.
+We prepare one week in Wrengarth House: a nurse is missing on Thursday night, and two carers are new.
 
 Would he send us the names of the roles and the qualifications he plans with? Without names of people, please.`,
     { opened: c.ago(13, '08:05') }
@@ -74,19 +74,19 @@ Helen`
   w.meeting([helen, femi], {
     at: demo,
     minutes: 60,
-    title: 'Bramblewood Care Homes: product demo',
-    body: 'Helen Ashdown and Femi Adeyemi (manager of Ashgrove House). Theo Brandvold from our side. One week in Ashgrove House with a nurse missing on Thursday night.',
+    title: 'Ellerwick Care Homes: product demo',
+    body: 'Helen Ashdown and Femi Adeyemi (manager of Wrengarth House). Theo Brandvold from our side. One week in Wrengarth House with a nurse missing on Thursday night.',
     booked: c.ago(8, '09:10'),
   });
   w.note(
     helen,
     c.ago(1, '11:20'),
-    `Demo with Helen and Femi went well. Femi filled the Thursday night himself. Helen proposed a pilot in Ashgrove and Millbrook before the board meets on ${c.day(board)}.`
+    `Demo with Helen and Femi went well. Femi filled the Thursday night himself. Helen proposed a pilot in Wrengarth and Tallowby before the board meets on ${c.day(board)}.`
   );
   const deal = w.name(
-    'bramblewood-deal',
+    'ellerwick-deal',
     w.deal({
-      name: 'Bramblewood, 11 care homes',
+      name: 'Ellerwick, 11 care homes',
       stage: 'demo',
       amount: 30_720,
       created: c.ago(15, '12:00'),
@@ -97,14 +97,14 @@ Helen`
   );
 
   w.recording({
-    id: 'rec-bramblewood-demo',
-    title: 'Bramblewood Care Homes: product demo',
+    id: 'rec-ellerwick-demo',
+    title: 'Ellerwick Care Homes: product demo',
     at: demo,
     minutes: 54,
     people: [helen, femi],
     colleagues: ['theo.brandvold@tarnwick.example'],
     overview:
-      'Demo with one week from Ashgrove House. Femi filled a missing night shift himself and tried to leave two new carers alone at night, which the system refused. Helen proposed a pilot in two homes before the board meets. Open: the rule for new carers in the first six weeks, and who enters qualifications.',
+      'Demo with one week from Wrengarth House. Femi filled a missing night shift himself and tried to leave two new carers alone at night, which the system refused. Helen proposed a pilot in two homes before the board meets. Open: the rule for new carers in the first six weeks, and who enters qualifications.',
   });
 
   w.story(lead, {
@@ -113,9 +113,9 @@ Helen`
       'Agency nurses cost about £31,000 a month, mostly for night shifts.',
       `The board meets on ${c.day(board)}. She needs the pilot plan before that.`,
     ],
-    owe: ['Send the pilot plan for Ashgrove and Millbrook', 'Send the page on qualifications that Femi asked for'],
+    owe: ['Send the pilot plan for Wrengarth and Tallowby', 'Send the page on qualifications that Femi asked for'],
     sentiment: 'high',
-    action: `Send the pilot plan for Ashgrove and Millbrook today, so that Helen has it well before the board meeting on ${c.day(board)}.`,
+    action: `Send the pilot plan for Wrengarth and Tallowby today, so that Helen has it well before the board meeting on ${c.day(board)}.`,
     competitors: [
       {
         competitor: 'Rosterlane',
@@ -124,31 +124,31 @@ Helen`
       },
     ],
     draft: {
-      subject: 'Pilot plan for Ashgrove and Millbrook',
+      subject: 'Pilot plan for Wrengarth and Tallowby',
       body: `Hi Helen,
 
 Femi tried to leave two new carers alone on a night shift, and the system said no. I think that was the moment he stopped looking for the catch.
 
-The plan for the pilot is attached: Ashgrove and Millbrook, four weeks, with the £31,000 for agency nurses as the number we measure against. The page on qualifications for Femi is in there too.
+The plan for the pilot is attached: Wrengarth and Tallowby, four weeks, with the £31,000 for agency nurses as the number we measure against. The page on qualifications for Femi is in there too.
 
 Is ${c.weekday(back)} early enough for your comments, so that the plan is final before the board meets on ${c.day(board)}?`,
       why: `Helen proposed the pilot in the demo on ${c.day(demo)} and needs a plan for the board on ${c.day(board)}. The email delivers what was promised, ties the pilot to the agency costs she named on ${c.day(call)}, and asks for one date.`,
     },
     parts: {
-      hook: 'Bramblewood runs 11 care homes, and no night shift can stay open.',
+      hook: 'Ellerwick runs 11 care homes, and no night shift can stay open.',
       pain: 'agency nurses who are called because nobody sees who else is free',
       task: 'the night rota',
-      topic: 'the pilot in Ashgrove and Millbrook',
+      topic: 'the pilot in Wrengarth and Tallowby',
       gain: 'an open night shift goes to your own nurses in all 11 homes first',
       since: first,
     },
   });
 
-  w.answer('recap', 'rec-bramblewood-demo', {
+  w.answer('recap', 'rec-ellerwick-demo', {
     headline: 'Helen wants a pilot in two homes before the board meets',
-    summary: `Theo showed one week in Ashgrove House with a nurse missing on Thursday night. Femi, who plans that home, took over the keyboard and filled the gap with a nurse from Millbrook. He then tried to leave two new carers alone at night, and the system refused. Helen named £31,000 a month for agency nurses as the number that counts, and proposed a pilot in two homes before the board meets on ${c.day(board)}.`,
+    summary: `Theo showed one week in Wrengarth House with a nurse missing on Thursday night. Femi, who plans that home, took over the keyboard and filled the gap with a nurse from Tallowby. He then tried to leave two new carers alone at night, and the system refused. Helen named £31,000 a month for agency nurses as the number that counts, and proposed a pilot in two homes before the board meets on ${c.day(board)}.`,
     decisions: [
-      'Four-week pilot in Ashgrove House and Millbrook',
+      'Four-week pilot in Wrengarth House and Tallowby',
       'Success is measured by the monthly cost of agency nurses',
       'Femi is responsible for the pilot in both homes',
     ],
@@ -160,29 +160,29 @@ Is ${c.weekday(back)} early enough for your comments, so that the plan is final 
     next_steps: [
       { who: 'me', what: 'Send the pilot plan with dates and the measure for success', due: c.weekday(c.workday(1, '12:00')) },
       { who: 'team', name: 'Theo', what: 'Set up the rule for new carers and test it with Femi\'s roles', due: 'before the pilot starts' },
-      { who: 'lead', name: 'Femi', what: 'Send the list of qualifications for Millbrook', due: c.weekday(back) },
+      { who: 'lead', name: 'Femi', what: 'Send the list of qualifications for Tallowby', due: c.weekday(back) },
       { who: 'lead', name: 'Helen', what: 'Put the pilot on the agenda of the board meeting', due: c.day(board) },
       { who: 'shared', what: 'Short call after the board meeting to agree the start date' },
     ],
   });
-  w.answer('takeaway', 'rec-bramblewood-demo', {
-    subject: 'Pilot in Ashgrove and Millbrook',
+  w.answer('takeaway', 'rec-ellerwick-demo', {
+    subject: 'Pilot in Wrengarth and Tallowby',
     body: `Hi Helen,
 
-Femi filled the Thursday night with a nurse from Millbrook, and then tried to leave two new carers alone on a night shift. The system refused. After that you suggested the pilot, and I think the timing is right.
+Femi filled the Thursday night with a nurse from Tallowby, and then tried to leave two new carers alone on a night shift. The system refused. After that you suggested the pilot, and I think the timing is right.
 
 We measure it by one number, the £31,000 you spend on agency nurses each month. The plan for four weeks in both homes is attached.
 
 Can you and Femi send me your comments by ${c.weekday(back)}, so that it is final before the board meets on ${c.day(board)}?`,
   });
-  w.answer('slack-update', 'rec-bramblewood-demo', {
-    headline: 'Update - Bramblewood Care Homes',
-    body: "Met with Helen, HR director for 11 care homes and 640 shift staff, and Femi, who runs Ashgrove House and was brought in as the critic. Helen proposed a pilot in two homes herself. Femi took the keyboard, filled a missing night nurse from another home, then tried to leave two new carers alone at night and it was refused. He's on our side now. Agency nurses cost them approx £31k a month and that's the number they'll judge us by. They plan on paper; Rosterlane was too complicated for the carers two years ago. Gate is timing, the board meets in about two weeks.",
+  w.answer('slack-update', 'rec-ellerwick-demo', {
+    headline: 'Update - Ellerwick Care Homes',
+    body: "Met with Helen, HR director for 11 care homes and 640 shift staff, and Femi, who runs Wrengarth House and was brought in as the critic. Helen proposed a pilot in two homes herself. Femi took the keyboard, filled a missing night nurse from another home, then tried to leave two new carers alone at night and it was refused. He's on our side now. Agency nurses cost them approx £31k a month and that's the number they'll judge us by. They plan on paper; Rosterlane was too complicated for the carers two years ago. Gate is timing, the board meets in about two weeks.",
     close: `Pilot plan goes to Helen on ${c.weekday(c.workday(1, '12:00'))}; Theo sets up the rule for new carers; Helen takes it to the board`,
   });
-  w.answer('call-actions', 'rec-bramblewood-demo', {
+  w.answer('call-actions', 'rec-ellerwick-demo', {
     mine: ['Send the pilot plan with dates and the measure for success', 'Send the page on qualifications to Femi'],
-    lead: ['Send the list of qualifications for Millbrook', 'Put the pilot on the agenda of the board meeting'],
+    lead: ['Send the list of qualifications for Tallowby', 'Put the pilot on the agenda of the board meeting'],
     questions: ['How long do new carers count as new?', 'Who enters qualifications, HR or each home?'],
   });
 
@@ -199,8 +199,8 @@ Can you and Femi send me your comments by ${c.weekday(back)}, so that it is fina
       pacing: `The deal is ${c.daysSince(c.ago(15, '12:00'))} days old and already at a pilot. That is fast for 11 homes.`,
     },
     stakeholder_map: [
-      { name: 'Helen Ashdown', role: 'HR Director', email: 'helen.ashdown@bramblewood.example', category: 'champion', presence: 'In every conversation. Takes the pilot to the board.' },
-      { name: 'Femi Adeyemi', role: 'Manager, Ashgrove House', email: 'femi.adeyemi@bramblewood.example', category: 'supporter', presence: `In the demo on ${c.day(demo)}, first as a critic. Runs the pilot.` },
+      { name: 'Helen Ashdown', role: 'HR Director', email: 'helen.ashdown@ellerwick.example', category: 'champion', presence: 'In every conversation. Takes the pilot to the board.' },
+      { name: 'Femi Adeyemi', role: 'Manager, Wrengarth House', email: 'femi.adeyemi@ellerwick.example', category: 'supporter', presence: `In the demo on ${c.day(demo)}, first as a critic. Runs the pilot.` },
       { name: 'The board', role: 'Decides on the pilot', email: null, category: 'decision_maker', presence: 'Not in any conversation so far. No names known.' },
     ],
     positive_signals: [

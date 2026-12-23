@@ -73,7 +73,7 @@ export function sampleChatAnswer(question: string): SampleChatAnswer {
     return {
       text: `Three come up again and again:
 
-**"Will our people use the app?"** Quillstone stopped a test last year because housekeeping never opened it, and Bramblewood found another tool too complicated for its carers. Let the person who will use it take the keyboard. That is what won Femi Adeyemi over.
+**"Will our people use the app?"** Quillstone stopped a test last year because housekeeping never opened it, and Ellerwick found another tool too complicated for its carers. Let the person who will use it take the keyboard. That is what won Femi Adeyemi over.
 
 **"Prove it with our own numbers."** Imogen Castell at Calder & Pine doesn't accept averages of other customers, and Bronwyn Hale at Wattlebrook needs a figure for her board. Ask for three months of agency or overtime hours before you send a price.
 
@@ -88,7 +88,7 @@ export function sampleChatAnswer(question: string): SampleChatAnswer {
 
 **Calder & Pine**, £38,400, offer sent. The pricing call is on ${c.weekday(review)}, and Imogen Castell decides. She hasn't been on a call since the demo, so get her the page with the agency hours before it starts.
 
-**Bramblewood**, £30,720, demo done. Helen Ashdown wants a pilot before her board meets on ${c.day(c.workday(8, '09:00'))}. The plan is still with you. Send it today.
+**Ellerwick**, £30,720, demo done. Helen Ashdown wants a pilot before her board meets on ${c.day(c.workday(8, '09:00'))}. The plan is still with you. Send it today.
 
 **Norrvik Foods**, £46,800, trial finished with 14% less overtime. The board decides on ${c.day(c.workday(9, '09:00'))}. Agree the order of the four plants with Elsa Norling first.
 
@@ -97,7 +97,7 @@ I'd leave Juniper Lane until the CFO is involved.`,
   }
 
   if (/hot|warm/.test(q)) {
-    const keys = ['pellworth', 'halcyon', 'orsen', 'bramblewood', 'kestrel'];
+    const keys = ['pellworth', 'halcyon', 'orsen', 'ellerwick', 'kestrel'];
     return {
       text: `The ones that matter most right now:\n${list(
         keys.map(key => {

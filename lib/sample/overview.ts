@@ -103,9 +103,9 @@ export function overviewAnswers(w: World): void {
     r => r.properties.hs_email_direction === 'EMAIL' && isToday(r.properties.hs_timestamp)
   ).length;
   w.answer('wrap', '', {
-    summary: `${calls} calls and ${emails} emails went out today. Helen Ashdown at Bramblewood moved to Qualified, and Isla Farquhar at Greyfin is now Connected, so the pipeline moved in two places. The replies are what is left: four people wrote and have no answer yet.`,
+    summary: `${calls} calls and ${emails} emails went out today. Helen Ashdown at Ellerwick moved to Qualified, and Isla Farquhar at Greyfin is now Connected, so the pipeline moved in two places. The replies are what is left: four people wrote and have no answer yet.`,
     highlights: [
-      'Moved Helen Ashdown (Bramblewood) to Qualified',
+      'Moved Helen Ashdown (Ellerwick) to Qualified',
       'Moved Isla Farquhar (Greyfin) to Connected',
       `${calls} calls made, ${emails} emails sent`,
     ],

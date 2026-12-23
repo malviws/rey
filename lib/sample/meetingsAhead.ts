@@ -282,7 +282,7 @@ Could the head housekeeper from York join for the first half?`,
   w.answer('prep-similar', meeting.id, {
     similar_past_meetings: [
       {
-        title: 'Bramblewood Care Homes: product demo',
+        title: 'Ellerwick Care Homes: product demo',
         date: c.iso(c.ago(1, '10:00')),
         attendees: ['Helen Ashdown', 'Femi Adeyemi', 'Theo Brandvold'],
         key_takeaways: [

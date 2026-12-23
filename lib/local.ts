@@ -3,8 +3,9 @@
  *
  * The servers bind to 127.0.0.1. These checks add what binding alone can't do:
  * they stop a website open in the same browser from sending requests to Rey
- * (Origin and content type), from loading anything from it (Sec-Fetch-Site) and
- * from reaching it through a domain that points at 127.0.0.1 (Host).
+ * (Origin and content type), from loading anything from it (Sec-Fetch-Site and
+ * Sec-Purpose) and from reaching it through a domain that points at 127.0.0.1
+ * (Host).
  *
  * Used by proxy.ts for every request, and again by the route wrapper in lib/api.ts.
  */
@@ -56,15 +57,17 @@ export function checkLocalRequest(
   const site = headers.get('sec-fetch-site');
   if (method === 'GET' || method === 'HEAD') {
     // A link on another website may open Rey. Loading something from it, for
-    // example as an image, is refused. Old browsers don't send these headers.
+    // example as an image, is refused. So is loading a page in advance, which
+    // another website can ask the browser for without anyone seeing it. Old
+    // browsers don't send these headers.
     const foreign = site === 'cross-site' || site === 'same-site';
     const opensPage = headers.get('sec-fetch-mode') === 'navigate' && headers.get('sec-fetch-dest') === 'document';
-    if (foreign && !opensPage) {
+    const inAdvance = headers.get('sec-purpose')?.startsWith('prefetch');
+    if ((foreign && !opensPage) || inAdvance) {
       return { ok: false, status: 403, message: 'Rey does not accept requests from other websites.' };
     }
     return { ok: true };
   }
-  if (!isApi) return { ok: true };
 
   const origin = headers.get('origin');
   if (
@@ -73,6 +76,7 @@ export function checkLocalRequest(
   ) {
     return { ok: false, status: 403, message: 'Rey does not accept requests from other websites.' };
   }
+  if (!isApi) return { ok: true };
 
   const type = (headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (type !== 'application/json') {
