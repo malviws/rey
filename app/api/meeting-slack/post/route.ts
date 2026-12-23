@@ -49,8 +49,12 @@ export const POST = apiRoute('slack post', async (req, { config }) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       // Plain text: Slack would otherwise read an underscore or asterisk in a
-      // company name as formatting.
-      body: JSON.stringify({ text, mrkdwn: false }),
+      // company name as formatting. It reads & < > as its own signs even then, for
+      // example <!channel>, so they are escaped. The channel shows them as typed.
+      body: JSON.stringify({
+        text: text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+        mrkdwn: false,
+      }),
       redirect: 'error',
       signal: AbortSignal.timeout(20_000),
     });

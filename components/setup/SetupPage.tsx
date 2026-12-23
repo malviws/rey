@@ -141,6 +141,17 @@ function Finish({ mode, complete, missing }: { mode: PublicSettings['mode']; com
   );
 }
 
+/** The chats with Rey are the only thing that is kept in the browser, see AskRey.tsx. */
+function deleteChats() {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('rey-chat-')) localStorage.removeItem(key);
+    }
+  } catch {
+    /* storage blocked: no chat was kept either */
+  }
+}
+
 function Reset({ onDone }: { onDone: (settings: PublicSettings) => void }) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -151,6 +162,7 @@ function Reset({ onDone }: { onDone: (settings: PublicSettings) => void }) {
     setError(null);
     try {
       const answer = await postJson<SetupAnswer>('/api/setup/reset', { confirm: true });
+      deleteChats();
       onDone(answer.settings);
       window.location.assign('/setup');
     } catch (e) {
@@ -163,8 +175,8 @@ function Reset({ onDone }: { onDone: (settings: PublicSettings) => void }) {
     <section className="border-t border-line pt-6 text-sm">
       <h2 className="font-semibold">Remove everything from this computer</h2>
       <p className="mt-1 text-muted">
-        Deletes your keys, your profile and all saved answers. HubSpot, Slack and your email program are not touched. The keys
-        themselves stay valid until you delete them at HubSpot, Claude, Fireflies and Slack.
+        Deletes your keys, your profile, all saved answers and the chat with Rey. HubSpot, Slack and your email program are not
+        touched. The keys themselves stay valid until you delete them at HubSpot, Claude, Fireflies and Slack.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {asking ? (

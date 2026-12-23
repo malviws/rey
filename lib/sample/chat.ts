@@ -62,7 +62,7 @@ export function sampleChatAnswer(question: string): SampleChatAnswer {
     const { who, days, facts } = leadLine(w, 'marrow');
     return {
       tool: 'get_lead_detail',
-      text: `${who}, silent for ${days} days. She asked you to wait until the budget is approved, and the six weeks she named are over.\n\n**Subject:** ${facts.draft.subject}\n\n${facts.draft.body}`,
+      text: `${who}, silent for ${days} days. Beatrice Amory, Chantal Dubreuil and Stuart Linwood have been silent longer, but Lorraine named a date that is now over: she asked you to wait about six weeks, until the budget is approved.\n\n**Subject:** ${facts.draft.subject}\n\n${facts.draft.body}`,
     };
   }
 

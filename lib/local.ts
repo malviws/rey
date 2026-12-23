@@ -3,8 +3,8 @@
  *
  * The servers bind to 127.0.0.1. These checks add what binding alone can't do:
  * they stop a website open in the same browser from sending requests to Rey
- * (Origin and content type) and from reaching it through a domain that points
- * at 127.0.0.1 (Host).
+ * (Origin and content type), from loading anything from it (Sec-Fetch-Site) and
+ * from reaching it through a domain that points at 127.0.0.1 (Host).
  *
  * Used by proxy.ts for every request, and again by the route wrapper in lib/api.ts.
  */
@@ -53,10 +53,20 @@ export function checkLocalRequest(
   if (!isLocalHost(host)) {
     return { ok: false, status: 403, message: 'Rey only answers requests from this computer.' };
   }
-  if (!isApi || method === 'GET' || method === 'HEAD') return { ok: true };
+  const site = headers.get('sec-fetch-site');
+  if (method === 'GET' || method === 'HEAD') {
+    // A link on another website may open Rey. Loading something from it, for
+    // example as an image, is refused. Old browsers don't send these headers.
+    const foreign = site === 'cross-site' || site === 'same-site';
+    const opensPage = headers.get('sec-fetch-mode') === 'navigate' && headers.get('sec-fetch-dest') === 'document';
+    if (foreign && !opensPage) {
+      return { ok: false, status: 403, message: 'Rey does not accept requests from other websites.' };
+    }
+    return { ok: true };
+  }
+  if (!isApi) return { ok: true };
 
   const origin = headers.get('origin');
-  const site = headers.get('sec-fetch-site');
   if (
     (origin !== null && !isOwnOrigin(origin, host)) ||
     (site !== null && site !== 'same-origin' && site !== 'none')

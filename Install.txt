@@ -15,26 +15,36 @@ YOU NEED
 
 START IT ON WINDOWS
 
-1. Install Node.js with the suggested settings.
-2. Unpack this ZIP and put the folder "Rey" where it can stay, for example
-   in Documents.
-3. Double-click "Start Rey" in that folder. If Windows warns you about an
-   unknown file, choose "More info" and then "Run anyway".
-4. The first start takes a few minutes. Then Rey opens in your browser at
+1. On the GitHub page choose "Code", then "Download ZIP", and unpack it. If
+   you got Rey as a ZIP file, unpack that one.
+2. Put the unpacked folder into your own user folder: type %USERPROFILE% in the
+   address bar of the Explorer and press Enter. Don't use Documents or the
+   desktop: OneDrive often copies them to the cloud, and Rey keeps your keys in
+   its folder.
+3. Install Node.js with the suggested settings.
+4. Open the unpacked folder and double-click "Start Rey". If Windows warns you
+   about an unknown file, choose "More info" and then "Run anyway".
+5. The first start takes a few minutes. Then Rey opens in your browser at
    http://127.0.0.1:3030
 
-Rey runs as long as the black window stays open. Next time, step 3 is enough.
+Rey runs as long as the black window stays open. Next time, step 4 is enough.
 
 
 START IT ON A MAC
 
-1. Install Node.js.
-2. Unpack this ZIP and put the folder "Rey" where it can stay.
-3. Open the app "Terminal". Type cd and a space, drag the folder "Rey" into
+1. On the GitHub page choose "Code", then "Download ZIP", and unpack it. If
+   you got Rey as a ZIP file, unpack that one.
+2. Put the unpacked folder into your home folder: in Finder, choose "Go", then
+   "Home". Don't use Documents or the desktop: iCloud often copies them to the
+   cloud, and Rey keeps your keys in its folder.
+3. Install Node.js.
+4. Open the app "Terminal". Type cd and a space, drag the unpacked folder into
    the window and press Enter.
-4. Type npm install and press Enter. When it is done, type npm start and
+5. Type npm install and press Enter. When it is done, type npm start and
    press Enter.
-5. Open http://127.0.0.1:3030 in your browser.
+6. Open http://127.0.0.1:3030 in your browser.
+
+Next time, repeat step 4, type npm start, press Enter and open the address.
 
 
 THEN
@@ -48,9 +58,12 @@ GOOD TO KNOW
 
 - Rey never sends an email, and it changes nothing in HubSpot until you press
   the button for it.
-- Your keys and saved answers are in the folder ".rey" inside "Rey". Never
-  pass that folder on.
+- Your keys and saved answers are in the folder ".rey" inside the unpacked
+  folder. Never pass that folder on, and don't keep it where OneDrive, iCloud
+  or Dropbox copies it to the cloud.
 - For summaries and drafts, Rey sends the history with a customer to
   Anthropic, through your own account. Check with your company first.
+- You may try the sample data without a licence. To use Rey with your own
+  HubSpot you need one: write to the address below. LICENSE has the details.
 
 Questions: shabbirmalviwala@gmail.com

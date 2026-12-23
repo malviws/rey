@@ -1,7 +1,11 @@
+import { localDateKey } from './dates';
+
+/** "5m ago", "yesterday", "3mo ago". What is still ahead, such as a planned meeting, gets its date. */
 export function relativeTime(iso: string | null | undefined): string {
   if (!iso) return '-';
   const ms = Date.now() - new Date(iso).getTime();
   if (!Number.isFinite(ms)) return '-';
+  if (ms <= -60_000) return readableDay(localDateKey(new Date(iso)));
   if (ms < 60_000) return 'just now';
   const mins = Math.floor(ms / 60_000);
   if (mins < 60) return `${mins}m ago`;
@@ -12,7 +16,7 @@ export function relativeTime(iso: string | null | undefined): string {
   if (days < 30) return `${days}d ago`;
   const months = Math.floor(days / 30);
   if (months < 12) return `${months}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
+  return `${Math.max(1, Math.floor(days / 365))}y ago`;
 }
 
 /** "2026-03-04" becomes "4 Mar 2026". Anything else stays as it is. */

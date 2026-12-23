@@ -315,6 +315,12 @@ const rate = (rateHolder.__reyRate ??= {
   search: new RateWindow(1_000, 4),
 });
 
+/** HubSpot's record IDs consist of digits. Anything else in the address bar is not a record. */
+function recordId(id: string): string {
+  if (!/^\d+$/.test(id)) throw new HubSpotError(404, 'No such record.');
+  return id;
+}
+
 export class HubSpotClient {
   /** `null` instead of a key means sample data. */
   constructor(private token: string | null) {}
@@ -583,7 +589,7 @@ export class HubSpotClient {
   async getLead(leadId: string, properties: string[] = LEAD_DASHBOARD_PROPERTIES): Promise<HubSpotLead> {
     const p = encodeURIComponent(properties.join(','));
     return this.request<HubSpotLead>(
-      `/crm/v3/objects/leads/${leadId}?properties=${p}&associations=contacts,companies`
+      `/crm/v3/objects/leads/${recordId(leadId)}?properties=${p}&associations=contacts,companies`
     );
   }
 
@@ -669,7 +675,7 @@ export class HubSpotClient {
 
   /** Update arbitrary properties on a lead. Requires `crm.objects.leads.write` scope. */
   async updateLead(leadId: string, properties: Record<string, string>): Promise<HubSpotLead> {
-    return this.request<HubSpotLead>(`/crm/v3/objects/leads/${leadId}`, {
+    return this.request<HubSpotLead>(`/crm/v3/objects/leads/${recordId(leadId)}`, {
       method: 'PATCH',
       body: JSON.stringify({ properties }),
     });
@@ -813,7 +819,7 @@ export class HubSpotClient {
   > {
     const props = encodeURIComponent(ENGAGEMENT_PROPERTIES.meetings.join(','));
     return this.request(
-      `/crm/v3/objects/meetings/${meetingId}?properties=${props}&associations=contacts`
+      `/crm/v3/objects/meetings/${recordId(meetingId)}?properties=${props}&associations=contacts`
     );
   }
 
@@ -875,7 +881,7 @@ export class HubSpotClient {
   ): Promise<HubSpotDeal> {
     const p = encodeURIComponent(properties.join(','));
     return this.request<HubSpotDeal>(
-      `/crm/v3/objects/deals/${dealId}?properties=${p}&associations=companies,contacts`
+      `/crm/v3/objects/deals/${recordId(dealId)}?properties=${p}&associations=companies,contacts`
     );
   }
 

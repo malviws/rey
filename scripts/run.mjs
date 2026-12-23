@@ -18,8 +18,12 @@ process.env.NEXT_TELEMETRY_DISABLED = '1';
 
 if (args[0] === 'start' && !existsSync('.next/BUILD_ID')) {
   console.log('First start: preparing Rey. This can take a minute.');
-  const { status } = spawnSync(process.execPath, [next, 'build'], { stdio: 'inherit' });
-  if (status !== 0) process.exit(status ?? 1);
+  // The build writes for developers, so its text only appears if something goes wrong.
+  const { status, stdout } = spawnSync(process.execPath, [next, 'build'], { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
+  if (status !== 0) {
+    console.log(stdout);
+    process.exit(status ?? 1);
+  }
 }
 
 if (args[0] === 'start' && process.env.REY_OPEN === '1') {

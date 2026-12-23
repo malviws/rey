@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Follow-up assistant for salespeople who use HubSpot",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=20.9"
   },

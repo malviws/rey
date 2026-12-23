@@ -2,9 +2,9 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { checkLocalRequest } from '@/lib/local';
 
 /**
- * First gate for every request: local addresses only, and nothing that changes
- * something may come from another website. The API routes repeat the check, see
- * lib/api.ts.
+ * First gate for every request: local addresses only, and another website may
+ * link to Rey but not load or change anything. The API routes repeat the check,
+ * see lib/api.ts.
  */
 export function proxy(req: NextRequest) {
   const isApi = req.nextUrl.pathname.startsWith('/api/');
