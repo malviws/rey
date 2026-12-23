@@ -11,7 +11,7 @@ import { loadPage, requireReady } from '@/lib/page';
 export const dynamic = 'force-dynamic';
 
 export default async function InboxPage() {
-  const { ownerId } = requireReady().hubspot;
+  const { ownerId } = (await requireReady()).hubspot;
   const { data, error } = await loadPage('inbox', async () => categoriseAll((await loadScoredLeads(ownerId)).scored).awaitsReply);
   if (error) return <PageProblem error={error} />;
 

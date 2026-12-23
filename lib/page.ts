@@ -8,8 +8,8 @@ import { isLocalHost } from './local';
  * First line of every page: local addresses only, and off to the setup page
  * until Rey has what it needs.
  */
-export function requireReady(): AppConfig {
-  if (!isLocalHost(headers().get('host'))) notFound();
+export async function requireReady(): Promise<AppConfig> {
+  if (!isLocalHost((await headers()).get('host'))) notFound();
   if (getMode() === 'setup') redirect('/setup');
   return getConfig();
 }

@@ -1,0 +1,56 @@
+REY
+
+Goes through your HubSpot, shows who needs you today and prepares the next
+email, call or meeting. Runs on your own computer.
+
+
+YOU NEED
+
+- Windows 10 or newer, or a Mac
+- Node.js, free from https://nodejs.org (the version marked LTS)
+- HubSpot with Sales Hub Professional or Enterprise, and someone who can
+  create a key there
+- An account with Anthropic for the AI model Claude, billed by use
+
+
+START IT ON WINDOWS
+
+1. Install Node.js with the suggested settings.
+2. Unpack this ZIP and put the folder "Rey" where it can stay, for example
+   in Documents.
+3. Double-click "Start Rey" in that folder. If Windows warns you about an
+   unknown file, choose "More info" and then "Run anyway".
+4. The first start takes a few minutes. Then Rey opens in your browser at
+   http://127.0.0.1:3030
+
+Rey runs as long as the black window stays open. Next time, step 3 is enough.
+
+
+START IT ON A MAC
+
+1. Install Node.js.
+2. Unpack this ZIP and put the folder "Rey" where it can stay.
+3. Open the app "Terminal". Type cd and a space, drag the folder "Rey" into
+   the window and press Enter.
+4. Type npm install and press Enter. When it is done, type npm start and
+   press Enter.
+5. Open http://127.0.0.1:3030 in your browser.
+
+
+THEN
+
+Want to look first? Choose "Try it with sample data". It needs no keys and
+sends nothing anywhere. Otherwise the setup page asks for the keys, and
+README.md explains where you find each of them.
+
+
+GOOD TO KNOW
+
+- Rey never sends an email, and it changes nothing in HubSpot until you press
+  the button for it.
+- Your keys and saved answers are in the folder ".rey" inside "Rey". Never
+  pass that folder on.
+- For summaries and drafts, Rey sends the history with a customer to
+  Anthropic, through your own account. Check with your company first.
+
+Questions: shabbirmalviwala@gmail.com

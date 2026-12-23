@@ -61,7 +61,7 @@ function groupByStage(scored: ScoredLead[], pipelines: HubSpotPipeline[]): Stage
 }
 
 export default async function PipelinePage() {
-  const { ownerId } = requireReady().hubspot;
+  const { ownerId } = (await requireReady()).hubspot;
   const { data, error } = await loadPage('pipeline', () => loadScoredLeads(ownerId));
   if (error) return <PageProblem error={error} />;
 

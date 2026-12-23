@@ -6,7 +6,7 @@ import { generateTimezoneCallList } from '@/lib/timezoneCallList';
 export const dynamic = 'force-dynamic';
 
 export default async function TimezoneCallsPage() {
-  const { ownerId } = requireReady().hubspot;
+  const { ownerId } = (await requireReady()).hubspot;
   const { data, error } = await loadPage('timezone calls', () => generateTimezoneCallList(ownerId));
   if (error) return <PageProblem error={error} />;
 

@@ -15,11 +15,12 @@ import { buildTimeline, timelineSummary } from '@/lib/timeline';
 
 export const dynamic = 'force-dynamic';
 
-export default async function LeadPage({ params }: { params: { id: string } }) {
-  requireReady();
+export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  await requireReady();
   const { data, error } = await loadPage('lead', async () => {
     const hs = getHubSpotClient();
-    const [detail, pipelines] = await Promise.all([hs.getLeadDetail(params.id), hs.getLeadPipelines()]);
+    const [detail, pipelines] = await Promise.all([hs.getLeadDetail(id), hs.getLeadPipelines()]);
     // Recordings are optional: without Fireflies this is an empty list.
     const recordings = (await getMatchingTranscripts(detail).catch(() => [])).sort(
       (a, b) => Date.parse(b.dateString) - Date.parse(a.dateString)
@@ -44,11 +45,11 @@ export default async function LeadPage({ params }: { params: { id: string } }) {
       {/* On a wide screen the summary and the email stand side by side. */}
       <main className="mx-auto grid max-w-7xl items-start gap-6 px-6 py-6 lg:grid-cols-[minmax(0,1fr)_300px] wide:grid-cols-[minmax(0,11fr)_minmax(0,10fr)_264px]">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <SummaryPanel leadId={params.id} />
+          <SummaryPanel leadId={id} />
         </div>
         <div className="min-w-0 lg:col-start-1 lg:row-start-2 wide:col-start-2 wide:row-start-1">
           <DraftPanel
-            leadId={params.id}
+            leadId={id}
             contactEmail={detail.contact?.properties.email || p.hs_associated_contact_email || ''}
           />
         </div>
@@ -58,13 +59,13 @@ export default async function LeadPage({ params }: { params: { id: string } }) {
         </section>
         <aside className="space-y-6 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-3 lg:row-start-1 wide:col-start-3 wide:row-span-2">
           <QuickLogButtons
-            leadId={params.id}
+            leadId={id}
             contactId={detail.contact?.id ?? null}
             recording={recordings[0] ? { id: recordings[0].id, title: recordings[0].title, dateString: recordings[0].dateString } : null}
           />
           {pipeline && p.hs_pipeline_stage && (
             <LeadStageActions
-              leadId={params.id}
+              leadId={id}
               currentStageId={p.hs_pipeline_stage}
               stages={[...pipeline.stages].sort((a, b) => a.displayOrder - b.displayOrder).map(s => ({ id: s.id, label: s.label }))}
             />

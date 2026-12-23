@@ -3,9 +3,10 @@
  *
  * It switches off the usage statistics that Next.js would otherwise send, so
  * Rey only talks to the services you connect. And before the very first start
- * it builds Rey, so that `npm start` is all you need.
+ * it builds Rey, so that `npm start` is all you need. "Start Rey" on Windows also
+ * asks for the browser to be opened (REY_OPEN=1).
  */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
@@ -19,6 +20,15 @@ if (args[0] === 'start' && !existsSync('.next/BUILD_ID')) {
   console.log('First start: preparing Rey. This can take a minute.');
   const { status } = spawnSync(process.execPath, [next, 'build'], { stdio: 'inherit' });
   if (status !== 0) process.exit(status ?? 1);
+}
+
+if (args[0] === 'start' && process.env.REY_OPEN === '1') {
+  const url = 'http://127.0.0.1:3030';
+  const timer = setInterval(async () => {
+    if (!(await fetch(url, { redirect: 'manual' }).catch(() => null))) return;
+    clearInterval(timer);
+    spawn('cmd', ['/c', 'start', '', url], { stdio: 'ignore', windowsHide: true });
+  }, 500);
 }
 
 process.argv = [process.execPath, next, ...args];

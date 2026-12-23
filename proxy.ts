@@ -6,7 +6,7 @@ import { checkLocalRequest } from '@/lib/local';
  * something may come from another website. The API routes repeat the check, see
  * lib/api.ts.
  */
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const isApi = req.nextUrl.pathname.startsWith('/api/');
   const check = checkLocalRequest(req.method, req.headers, isApi);
   if (check.ok) return NextResponse.next();

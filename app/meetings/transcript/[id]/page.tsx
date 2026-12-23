@@ -9,9 +9,10 @@ import { loadPage, requireReady } from '@/lib/page';
 export const dynamic = 'force-dynamic';
 
 /** A recorded call without a matching meeting in HubSpot: the recap works on the recording alone. */
-export default async function RecordingPage({ params }: { params: { id: string } }) {
-  const config = requireReady();
-  const { data: recording, error } = await loadPage('recording', () => getTranscript(params.id));
+export default async function RecordingPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const config = await requireReady();
+  const { data: recording, error } = await loadPage('recording', () => getTranscript(id));
   if (error) return <PageProblem error={error} />;
 
   const start = recording.dateString ? new Date(recording.dateString) : null;

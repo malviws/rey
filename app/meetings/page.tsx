@@ -18,7 +18,7 @@ const PAST_DAYS = 14;
 const AHEAD_MS = 5 * 365 * DAY_MS;
 
 export default async function MeetingsPage() {
-  const config = requireReady();
+  const config = await requireReady();
   const { ownerId } = config.hubspot;
   const { data, error } = await loadPage('meetings', async () => {
     const hs = getHubSpotClient();

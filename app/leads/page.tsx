@@ -8,8 +8,9 @@ import type { Score } from '@/lib/score';
 
 export const dynamic = 'force-dynamic';
 
-export default async function LeadsPage({ searchParams }: { searchParams: { q?: string } }) {
-  const { ownerId } = requireReady().hubspot;
+export default async function LeadsPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
+  const { ownerId } = (await requireReady()).hubspot;
   const { data, error } = await loadPage('leads', () => loadScoredLeads(ownerId));
   if (error) return <PageProblem error={error} />;
 
@@ -17,7 +18,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: { q?: 
   const used = new Set(scored.map(s => s.lead.properties.hs_pipeline_stage));
   const stages = pipelines.flatMap(p => [...p.stages].sort((a, b) => a.displayOrder - b.displayOrder)).filter(s => used.has(s.id));
   const count = (score: Score) => scored.filter(s => s.score === score).length;
-  const query = typeof searchParams.q === 'string' ? searchParams.q : '';
+  const query = typeof q === 'string' ? q : '';
 
   return (
     <main className="mx-auto max-w-7xl space-y-4 px-6 py-6">

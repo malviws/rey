@@ -6,8 +6,7 @@
  * (Origin and content type) and from reaching it through a domain that points
  * at 127.0.0.1 (Host).
  *
- * Used by middleware.ts, which runs in the edge runtime, and again by the
- * route wrapper in lib/api.ts. No Node imports here.
+ * Used by proxy.ts for every request, and again by the route wrapper in lib/api.ts.
  */
 
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);

@@ -13,7 +13,7 @@ import { fetchTodayRepActions } from '@/lib/todayActions';
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  const { ownerId } = requireReady().hubspot;
+  const { ownerId } = (await requireReady()).hubspot;
   const { data, error } = await loadPage('home', async () => {
     const [plan, today, ticked] = await Promise.all([
       loadDayPlan(ownerId),

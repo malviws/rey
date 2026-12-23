@@ -22,7 +22,7 @@ You decide what happens with it. Rey never sends an email. It only changes somet
 | | |
 |---|---|
 | A computer | Windows 10 or newer, or a Mac |
-| Node.js 20 or newer | Free, from [nodejs.org](https://nodejs.org). It runs Rey. |
+| Node.js 20.9 or newer | Free, from [nodejs.org](https://nodejs.org). It runs Rey. |
 | HubSpot with Sales Hub Professional or Enterprise | Leads are part of these plans. On other plans Rey has no leads to work with. |
 | A HubSpot key | [How to create it](#hubspot) |
 | A Claude API key | [How to create it](#claude). You pay Anthropic for what you use. |
@@ -34,10 +34,8 @@ Want to look first? Install Rey, then choose **Try it with sample data**. That n
 
 1. Download Node.js from [nodejs.org](https://nodejs.org) (the version marked LTS) and install it with the suggested settings.
 2. Unpack the Rey folder and put it where it can stay, for example in Documents.
-3. Open the folder, click into the address bar at the top of the window, type `cmd` and press Enter. A black window opens.
-4. Type `npm install` and press Enter. Wait until it is done.
-5. Type `npm start` and press Enter. The very first start can take a minute.
-6. Open **http://127.0.0.1:3030** in your browser.
+3. Open the folder and double-click **Start Rey**. If Windows warns you about an unknown file, choose **More info** and then **Run anyway**.
+4. A black window opens. The first start takes a few minutes. Then Rey opens in your browser at **http://127.0.0.1:3030**.
 
 ## Install it on a Mac
 
@@ -48,7 +46,7 @@ Want to look first? Install Rey, then choose **Try it with sample data**. That n
 5. Type `npm start` and press Enter. The very first start can take a minute.
 6. Open **http://127.0.0.1:3030** in your browser.
 
-Rey runs as long as this window stays open. Close the window to stop it. Next time you only need steps 3, 5 and 6.
+Rey runs as long as this window stays open. Close the window to stop it. Next time, double-click **Start Rey** again on Windows, or repeat steps 3, 5 and 6 on a Mac.
 
 ## Set it up
 
@@ -127,7 +125,7 @@ Rey has no login. It only answers on this computer, so nobody on your network ca
 
 1. Stop Rey and unpack the new version into a new folder.
 2. Copy the folder `.rey` from the old folder into the new one. On a Mac, press Cmd + Shift + . in Finder to see it.
-3. In the new folder, run `npm install` and `npm start` as described above.
+3. Start Rey in the new folder as described above.
 4. Check that everything is there, then delete the old folder.
 
 ## Remove it
@@ -138,8 +136,8 @@ Rey has no login. It only answers on this computer, so nobody on your network ca
 
 ## If something doesn't work
 
-- **`npm` is not recognised.** Node.js is missing, or the window was already open when you installed it. Open a new window.
-- **The browser can't reach the page.** Rey isn't running. Start it with `npm start` and leave the window open.
+- **Rey asks for Node.js, or `npm` is not recognised.** Node.js is missing, or the window was already open when you installed it. Open a new window.
+- **The browser can't reach the page.** Rey isn't running. Start it and leave the black window open.
 - **"address already in use".** Rey is already running in another window. Use that one, or close it first.
 - **A permission is missing.** Add the one Rey names to your key in HubSpot. The key stays the same.
 - **Something looks outdated.** Rey keeps answers until something new is logged. The round arrow next to a text writes it again.
@@ -151,7 +149,7 @@ Rey has no login. It only answers on this computer, so nobody on your network ca
 
 ## For developers
 
-Next.js 14, TypeScript and Tailwind. `npm run dev` starts it with live reload, `npm run typecheck` checks the types. After changing the code, run `npm run build` before `npm start`.
+Next.js 16, TypeScript and Tailwind. `npm run dev` starts it with live reload, `npm run typecheck` checks the types. After changing the code, run `npm run build` before `npm start`.
 
 - `lib/config.ts` is the only place that reads settings.
 - The email templates are in `lib/templates.ts`, the scoring rule is in `lib/score.ts`, and each prompt is next to the feature it belongs to in `lib/`.

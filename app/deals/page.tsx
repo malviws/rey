@@ -52,7 +52,7 @@ const SECTIONS: Array<{ outcome: DealOutcome; title: string; note?: string }> = 
 ];
 
 export default async function DealsPage() {
-  const { ownerId, account } = requireReady().hubspot;
+  const { ownerId, account } = (await requireReady()).hubspot;
   const { data, error } = await loadPage('deals', async () => {
     const hs = getHubSpotClient();
     const [deals, pipelines] = await Promise.all([hs.searchAllDealsByOwner(ownerId), hs.getDealPipelines()]);

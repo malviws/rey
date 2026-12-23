@@ -8,7 +8,7 @@ import { isLocalHost } from '@/lib/local';
 export const metadata: Metadata = { title: 'Rey setup' };
 export const dynamic = 'force-dynamic';
 
-export default function Page() {
-  if (!isLocalHost(headers().get('host'))) notFound();
+export default async function Page() {
+  if (!isLocalHost((await headers()).get('host'))) notFound();
   return <SetupPage initial={publicSettings()} />;
 }

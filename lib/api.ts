@@ -5,12 +5,12 @@ import { checkLocalRequest } from './local';
 
 /**
  * Every API route goes through one of these two wrappers. They repeat the
- * local-only check of middleware.ts, so a route stays protected even if the
- * middleware is ever skipped, and turn errors into a plain message without keys.
+ * local-only check of proxy.ts, so a route stays protected even if that is ever
+ * skipped, and turn errors into a plain message without keys.
  */
 
 interface RouteContext<P> {
-  params: P;
+  params: Promise<P>;
 }
 
 type Handler<P> = (
@@ -36,7 +36,7 @@ export function apiRoute<P = Record<string, string>>(scope: string, handler: Han
     const blocked = guard(req);
     if (blocked) return blocked;
     try {
-      return await handler(req, { params: ctx.params, config: getConfig() });
+      return await handler(req, { params: await ctx.params, config: getConfig() });
     } catch (e) {
       return errorResponse(e, scope);
     }

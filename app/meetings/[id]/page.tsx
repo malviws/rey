@@ -15,19 +15,21 @@ export default async function MeetingPage({
   params,
   searchParams,
 }: {
-  params: { id: string };
-  searchParams: { mode?: string; recording?: string };
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ mode?: string; recording?: string }>;
 }) {
-  const config = requireReady();
+  const { id } = await params;
+  const search = await searchParams;
+  const config = await requireReady();
   const { data, error } = await loadPage('meeting', async () => {
     const hs = getHubSpotClient();
-    const m = await hs.getMeeting(params.id);
+    const m = await hs.getMeeting(id);
     const contactId = m.associations?.contacts?.results?.[0]?.id;
     const contact = contactId ? await hs.getContact(contactId) : null;
     const startTime = m.properties.hs_meeting_start_time || m.createdAt;
     const isPast = Date.parse(startTime) < Date.now();
 
-    let recordingId = typeof searchParams.recording === 'string' ? searchParams.recording : null;
+    let recordingId = typeof search.recording === 'string' ? search.recording : null;
     let recordings: Awaited<ReturnType<typeof fetchRecentTranscripts>> = [];
     if (isPast && config.fireflies) {
       try {
@@ -65,8 +67,8 @@ export default async function MeetingPage({
         recordingId={recordingId}
         recordings={recordings
           .slice(0, CHOICES)
-          .map(r => recordingItem(r, `/meetings/${params.id}?recording=${encodeURIComponent(r.id)}`, r.id === recordingId))}
-        prepFirst={searchParams.mode === 'prep'}
+          .map(r => recordingItem(r, `/meetings/${id}?recording=${encodeURIComponent(r.id)}`, r.id === recordingId))}
+        prepFirst={search.mode === 'prep'}
       />
     </main>
   );
