@@ -1,7 +1,7 @@
 import type { AppConfig } from '../config';
 
 /**
- * The seller behind the sample data. Nina Calloway, Tarnwick and every company
+ * The seller behind the sample data. Nina Calloway, Tamberwick and every company
  * and person she deals with are made up.
  */
 export const SAMPLE_CONFIG: AppConfig = {
@@ -9,16 +9,16 @@ export const SAMPLE_CONFIG: AppConfig = {
   hubspot: {
     token: '',
     ownerId: 7001,
-    account: { portalId: '', uiDomain: '', name: 'Tarnwick', timeZone: null, currency: 'GBP' },
-    owner: { id: '7001', email: 'nina.calloway@tarnwick.example', firstName: 'Nina', lastName: 'Calloway' },
+    account: { portalId: '', uiDomain: '', name: 'Tamberwick', timeZone: null, currency: 'GBP' },
+    owner: { id: '7001', email: 'nina.calloway@tamberwick.example', firstName: 'Nina', lastName: 'Calloway' },
   },
   claude: { apiKey: '', model: 'claude-opus-5-6' },
   profile: {
     name: 'Nina Calloway',
     role: 'Account Executive',
-    company: 'Tarnwick',
+    company: 'Tamberwick',
     sells:
-      'Tarnwick is shift-planning software for companies with hourly staff on several sites. Managers build next week\'s rota in minutes, staff swap shifts and report sick in an app, and head office sees cover, overtime and labour cost per site on one screen. It replaces spreadsheets, paper rotas and messaging groups.',
+      'Tamberwick is shift-planning software for companies with hourly staff on several sites. Managers build next week\'s rota in minutes, staff swap shifts and report sick in an app, and head office sees cover, overtime and labour cost per site on one screen. It replaces spreadsheets, paper rotas and messaging groups.',
     idealCustomer:
       'Companies with 150 to 3,000 hourly staff on five or more sites: hotels, care homes, retail, restaurants, food production, logistics. Buyers are heads of operations and HR directors, and site managers use it every day. Not a fit: single-site businesses and office teams with fixed hours.',
     proofPoints:

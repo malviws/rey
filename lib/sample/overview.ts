@@ -86,7 +86,7 @@ export function overviewAnswers(w: World): void {
       pick('call', 'halcyon', 'Call Martin Eccleshall at Halcyon Grove', 'Clicked a link in your email yesterday evening.', 5),
       pick('call', 'orsen', 'Call Svenja Albers at Orsen Facility Services', 'Opened your email yesterday, no conversation so far.', 5),
       pick('sequence', 'vossmere', 'Plan a revival sequence for Katrin Ellwanger at Vossmere', `Silent for ${days(silentFor('vossmere'))} after a connected call.`, 8),
-      pick('unfreeze', 'ravenna', 'Get Giulia Bassani at Ravenna Cove moving', `${days(inStageFor('ravenna'))} in Connected, last call ${days(silentFor('ravenna'))} ago.`, 12),
+      pick('unfreeze', 'rillamere', 'Get Giulia Bassani at Rillamere Cove moving', `${days(inStageFor('rillamere'))} in Connected, last call ${days(silentFor('rillamere'))} ago.`, 12),
       pick('breakup', 'tessaro', 'Ask Paolo Renzetti at Tessaro for a yes or no', `Opened an email ${days(silentFor('tessaro'))} ago, nothing since.`, 6),
     ],
   });

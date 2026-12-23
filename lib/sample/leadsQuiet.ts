@@ -6,11 +6,11 @@ import type { World } from './world';
 export function warmLeads(w: World): void {
   const c = w.clock;
 
-  // ----- Northpier Breweries -----
+  // ----- Norrishaw Breweries -----
   {
     const co = w.company({
-      name: 'Northpier Breweries',
-      domain: 'northpier.example',
+      name: 'Norrishaw Breweries',
+      domain: 'norrishaw.example',
       country: 'United Kingdom',
       city: 'Liverpool',
       industry: 'Pubs and brewing',
@@ -25,7 +25,7 @@ export function warmLeads(w: World): void {
       '+44 151 496 0170',
       'Which of your 26 pubs goes over its hours most often, and when do you find out?'
     );
-    const lead = w.name('northpier', w.lead(fiona, 'connected', c.ago(34, '10:00')));
+    const lead = w.name('norrishaw', w.lead(fiona, 'connected', c.ago(34, '10:00')));
     const talk = c.ago(34, '09:30');
     const open = c.ago(9, '17:45');
     w.call(
@@ -68,7 +68,7 @@ Could the three of us look at one real week from one of your pubs, 20 minutes on
         why: `She opened the sketch on ${c.day(open)} without replying. On the call on ${c.day(talk)} she named Dermot's worry about flexibility as the obstacle, so the email brings him in and gives him the part only he can answer.`,
       },
       parts: {
-        hook: 'Northpier runs 26 pubs, and the rota comes out three days before the week starts.',
+        hook: 'Norrishaw runs 26 pubs, and the rota comes out three days before the week starts.',
         pain: 'people who leave because they learn their shifts too late',
         task: 'the pub rota',
         topic: 'two weeks of notice for the rota',
@@ -121,7 +121,7 @@ Could the three of us look at one real week from one of your pubs, 20 minutes on
       'Shift swaps without the team leader',
       `Hi Beatriz,
 
-You asked for something in writing, so here is the short version. In Tarnwick two agents agree a swap in the app, and it goes through if skills, rest time and weekly hours still fit. The team leader sees it and does nothing.
+You asked for something in writing, so here is the short version. In Tamberwick two agents agree a swap in the app, and it goes through if skills, rest time and weekly hours still fit. The team leader sees it and does nothing.
 
 Your contract with Rosterlane ends on ${c.day(renewal)}.
 
@@ -171,11 +171,11 @@ Do you know roughly how many swaps they handle in a week? With that number I can
     });
   }
 
-  // ----- Ravenna Cove Holiday Parks: asked to be called after a date -----
+  // ----- Rillamere Cove Holiday Parks: asked to be called after a date -----
   {
     const co = w.company({
-      name: 'Ravenna Cove Holiday Parks',
-      domain: 'ravennacove.example',
+      name: 'Rillamere Cove Holiday Parks',
+      domain: 'rillamerecove.example',
       country: 'United Kingdom',
       city: 'Newquay',
       industry: 'Leisure and travel',
@@ -190,13 +190,13 @@ Do you know roughly how many swaps they handle in a week? With that number I can
       '+44 1632 960482',
       'On changeover Saturdays, how do you know by eight whether every park has enough people for the cleaning?'
     );
-    const lead = w.name('ravenna', w.lead(giulia, 'connected', c.ago(40, '14:00')));
+    const lead = w.name('rillamere', w.lead(giulia, 'connected', c.ago(40, '14:00')));
     const talk = c.ago(13, '15:10');
     const signed = c.ago(1, '12:00');
     w.meeting([giulia], {
       at: c.ago(40, '13:00'),
       minutes: 45,
-      title: 'Ravenna Cove Holiday Parks: product demo',
+      title: 'Rillamere Cove Holiday Parks: product demo',
       body: 'Changeover Saturdays: 600 cabins in five hours. Giulia liked that seasonal staff can pick shifts. Kit Penrose (parks) could not join.',
       booked: c.ago(47, '10:00'),
     });
@@ -228,7 +228,7 @@ Would he have 20 minutes on ${c.weekday(c.workday(3, '16:00'))}?`,
         why: `On the call on ${c.day(talk)} she named the budget date herself and asked for contact after it. Kit Penrose missed the demo and runs the day that matters, so the next step is with him.`,
       },
       parts: {
-        hook: 'Ravenna Cove turns over 600 cabins on a Saturday, in six parks, within five hours.',
+        hook: 'Rillamere Cove turns over 600 cabins on a Saturday, in six parks, within five hours.',
         pain: 'changeover days that start with too few people',
         task: 'the changeover rota',
         topic: 'changeover Saturdays',
@@ -275,7 +275,7 @@ Would he have 20 minutes on ${c.weekday(c.workday(3, '16:00'))}?`,
 
 The first weekend with snow probably fills all 41 shops at once, and the forecast tells you only four days ahead.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Extra shifts go out to everyone who is trained and close by.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Extra shifts go out to everyone who is trained and close by.
 
 How do your shops find additional people for such a weekend?`,
       { opened: open }
@@ -347,7 +347,7 @@ Is this your topic, or would Annika Ståhl be the better person to ask?`,
 
 Five plants that never stop mean that someone plans about 450 shifts a week, and every sick call at night lands on a shift supervisor.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites.
 
 How do your supervisors find a replacement at two in the morning?`,
       { opened: c.ago(24, '22:40') }
@@ -419,7 +419,7 @@ Which of the figures would your board question first?`,
 
 In a mill with three shifts, one missing loom operator can stop a whole row of machines.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Every shift knows which skills it needs, and you see tomorrow's gaps today.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Every shift knows which skills it needs, and you see tomorrow's gaps today.
 
 How early do you know that an operator will be missing?`,
       { opened: c.ago(16, '15:05') }
@@ -499,7 +499,7 @@ Which of the two is it in your four mills?`,
 
 You described sale days on which one floor is full and the next one empty. The reason was that every department plans for itself.
 
-In Tarnwick one person can be trained for two departments, and the manager on duty moves them with one tap.
+In Tamberwick one person can be trained for two departments, and the manager on duty moves them with one tap.
 
 What did store operations say to the idea?`
     );
@@ -860,7 +860,7 @@ Would she have time for that in the second half of ${c.month(c.monday(4))}?`,
 
 A pool without a lifeguard has to close, and at 17 centres that is probably decided by one phone call at seven in the morning.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Certificates are part of the rota.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Certificates are part of the rota.
 
 How do your centres cover a missing lifeguard today?`,
       { opened: c.ago(96, '08:15') }
@@ -1098,7 +1098,7 @@ export function newAndClosed(w: World): void {
 
 19 cafes that open before seven mean that a sick barista is noticed when the queue is already at the door.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Cobbler & Rye, a group of 24 cafes, cut unplanned overtime by 18% in its first six months.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Cobbler & Rye, a group of 24 cafes, cut unplanned overtime by 18% in its first six months.
 
 How do your cafes find a replacement for an early shift today?`,
         why: 'There is no history, so this is a first contact based on her role and the number of cafes. Cobbler & Rye is the closest reference and may be named.',

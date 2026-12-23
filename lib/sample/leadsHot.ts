@@ -39,7 +39,7 @@ export function repliesOwed(w: World): void {
 
 Pellworth runs 46 pharmacies, and none of them can open without a pharmacist on site. That makes a gap in the rota more expensive for you than for most retailers.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Cobbler & Rye, a group of 24 cafes, cut unplanned overtime by 18% in its first six months.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Cobbler & Rye, a group of 24 cafes, cut unplanned overtime by 18% in its first six months.
 
 How do your store managers build the weekly rota today?`,
       { opened: c.ago(17, '18:40') }
@@ -159,7 +159,7 @@ Shall I load last month's rotas for Leeds and Harrogate and show them to you and
 
 A sold-out Friday needs twice the bar staff of a quiet Tuesday, and you only know which one it is a few days before. Cinemas we talk to often solve that with a messaging group and a lot of patience.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Open shifts go to everyone who is free and trained for them.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Open shifts go to everyone who is free and trained for them.
 
 How do you fill late changes at Lumen & Oak today?`,
       { opened: c.ago(22, '21:15') }
@@ -251,7 +251,7 @@ Shall I put this on one page for your MD, with the hours your managers would sav
 
 Four plants whose shifts depend on when the boats come in: that must make tomorrow's rota a phone job for most of the afternoon.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. A changed start time reaches everyone in the app, and you see who has confirmed.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. A changed start time reaches everyone in the app, and you see who has confirmed.
 
 How do people at Greyfin find out that their shift has moved?`,
       { opened: c.ago(6, '08:30') }
@@ -323,7 +323,7 @@ Would ${c.weekday(c.workday(3, '14:00'))} at 14:00 suit you and your plant manag
 
 Every November about 900 people start at your five resorts within three weeks, and all of them need a rota on day one.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. New people get their first week on their phone together with the contract.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. New people get their first week on their phone together with the contract.
 
 How do you plan the first two weeks of the season today?`,
       { opened: c.ago(26, '19:00') }
@@ -343,7 +343,7 @@ How do you plan the first two weeks of the season today?`,
 
 When someone works at two of your resorts in one week, each manager only sees half of the hours. You called that the biggest risk of the season.
 
-In Tarnwick the limit belongs to the person, not to the resort. A shift that would take them over it can't be assigned.
+In Tamberwick the limit belongs to the person, not to the resort. A shift that would take them over it can't be assigned.
 
 Would it help to go through that with one of your managers?`,
       { opened: c.ago(15, '16:45') }
@@ -516,7 +516,7 @@ Would it help if I put those six weekends on one page for her, with your own num
 
 With 160 client sites, someone at Orsen gets a sick call at five in the morning almost every day, and the client notices if nobody shows up at six.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. The open shift goes to everyone nearby who is trained for that building.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. The open shift goes to everyone nearby who is trained for that building.
 
 How does your team fill those gaps today?`,
       { opened: open }
@@ -589,7 +589,7 @@ Do you have ten minutes before nine on ${c.weekday(c.workday(1, '08:30'))} to go
 
 When two people call in sick in the same kindergarten, a group may have to stay closed, and parents hear about it at half past seven.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. The minimum per group is a rule in the rota, and floaters from nearby sites get the open shift first.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. The minimum per group is a rule in the rota, and floaters from nearby sites get the open shift first.
 
 How do you move people between your 38 kindergartens today?`,
       { opened: c.ago(12, '20:10') }
@@ -662,7 +662,7 @@ Would a ten-minute call next week be useful, to go through one morning when a gr
 
 Every timetable change means that crews at five depots have to be rebuilt, and the rest times between two trains have to fit again.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Rest times are checked while the rota is being built.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Rest times are checked while the rota is being built.
 
 How long did the last timetable change keep your planners busy?`,
       { opened: c.ago(21, '09:10') }
@@ -741,7 +741,7 @@ Which of the five depots gives you the most trouble when the times move?`,
 
 In the school holidays your five sites need about twice the front-of-house team, and divers and keepers can't simply be swapped for each other.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Every shift knows which licence it needs.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Every shift knows which licence it needs.
 
 How do you plan the holiday weeks today?`,
       { opened: c.ago(17, '23:20') }
@@ -811,7 +811,7 @@ Would it help if I joined a short call with your site manager in Hobart?`,
       at: demo,
       minutes: 38,
       people: [liam],
-      colleagues: ['theo.brandvold@tarnwick.example'],
+      colleagues: ['theo.brandvold@tamberwick.example'],
       overview:
         'Liam showed how holiday weeks are planned today, in one spreadsheet per site. Theo Brandvold showed licences as a rule in the rota. Liam wants a trial with Cairns and Hobart if divers without a valid licence can never be assigned. He sends the licence list, Nina sends the trial plan.',
     });
@@ -872,7 +872,7 @@ Can you send me the list by ${c.weekday(c.workday(4, '12:00'))}, so that Theo ca
 
 32 shops that open at half past five, seven days a week: somebody has to want the Sunday shift, and it should not always be the same person.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Unpopular shifts are counted per person, so they can be shared out fairly.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Unpopular shifts are counted per person, so they can be shared out fairly.
 
 How do your shop managers settle who works on Sunday?`,
       { opened: c.ago(12, '06:20') }

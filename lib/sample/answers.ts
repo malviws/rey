@@ -110,7 +110,7 @@ function fromTemplate(w: World, v: LeadView, templateId: string): Draft {
 
 ${p.hook} Companies in that position often run into ${p.pain}.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Cobbler & Rye, a group of 24 cafes, cut unplanned overtime by 18% in its first six months.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Cobbler & Rye, a group of 24 cafes, cut unplanned overtime by 18% in its first six months.
 
 How do you handle ${p.task} at ${v.company} today?`,
       why: `Opens with a fact about ${v.company}, not with your product. Cobbler & Rye is the one customer your profile allows you to name.`,

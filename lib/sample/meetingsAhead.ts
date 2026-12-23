@@ -33,7 +33,7 @@ export function quillstone(w: World): void {
 
 How many housekeepers a hotel needs depends on tonight's bookings, but the rota was written ten days ago. With 14 hotels, someone is overstaffed and someone is short almost every day.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Planners save 6 hours a week on average.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Planners save 6 hours a week on average.
 
 How do your hotels adjust the rota when occupancy changes?`,
     { opened: c.ago(16, '20:30') }
@@ -269,7 +269,7 @@ Could the head housekeeper from York join for the first half?`,
         context:
           'Tested in York and Bath last year for three months. Managers liked the forecast, housekeeping never opened the app, and the test was stopped.',
         our_angle:
-          'Tarnwick is built around what staff do on their phones: swap shifts, report sick, take an open shift. Show that part first and let Amelia try it.',
+          'Tamberwick is built around what staff do on their phones: swap shifts, report sick, take an open shift. Show that part first and let Amelia try it.',
       },
       {
         competitor: 'Spreadsheets',
@@ -909,7 +909,7 @@ export function otherMeetings(w: World): void {
 
 When more than half of a store's team works part-time, the rota is a new puzzle every week, and public holidays make it harder.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Part-timers enter when they can work, and the rota is built from that.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Part-timers enter when they can work, and the rota is built from that.
 
 How do your stores collect this today?`,
       { opened: c.ago(12, '03:40') }
@@ -1297,11 +1297,11 @@ Do you have the number of swaps per month from the time before?`,
     });
   }
 
-  // ----- Norrvik Foods: from the trial to all plants -----
+  // ----- Norrhaga Foods: from the trial to all plants -----
   {
     const co = w.company({
-      name: 'Norrvik Foods',
-      domain: 'norrvik.example',
+      name: 'Norrhaga Foods',
+      domain: 'norrhaga.example',
       country: 'Sweden',
       city: 'Stockholm',
       industry: 'Food production',
@@ -1311,7 +1311,7 @@ Do you have the number of swaps per month from the time before?`,
     });
     const elsa = w.person(co, 'Elsa Norling', 'Head of Production Planning', '+46 8 465 004 37');
     const gunnel = w.person(co, 'Gunnel Hedman', 'Chief Operating Officer', '+46 8 465 004 41');
-    const lead = w.name('norrvik', w.lead(elsa, 'qualified', c.ago(80, '10:00')));
+    const lead = w.name('norrhaga', w.lead(elsa, 'qualified', c.ago(80, '10:00')));
     const first = c.ago(88, '09:30');
     const start = c.ago(52, '09:00');
     const result = c.ago(9, '10:00');
@@ -1328,14 +1328,14 @@ Do you have the number of swaps per month from the time before?`,
     w.meeting([elsa, gunnel], {
       at: c.ago(80, '09:00'),
       minutes: 60,
-      title: 'Norrvik Foods: product demo',
+      title: 'Norrhaga Foods: product demo',
       body: 'Gunnel Hedman (COO) wants a trial in two plants and a number at the end: overtime.',
       booked: c.ago(86, '09:00'),
     });
     w.meeting([elsa], {
       at: start,
       minutes: 30,
-      title: 'Norrvik Foods: trial start',
+      title: 'Norrhaga Foods: trial start',
       body: 'Örebro and Västerås, six weeks. Measure: overtime hours compared with the same weeks last year.',
       booked: c.ago(60, '09:00'),
     });
@@ -1370,7 +1370,7 @@ Three points for ${c.weekday(at)}: the order of the four plants, the page for th
 Is there anything you would add?`
     );
     w.deal({
-      name: 'Norrvik Foods, six plants',
+      name: 'Norrhaga Foods, six plants',
       stage: 'trial',
       amount: 46_800,
       created: c.ago(80, '11:00'),
@@ -1379,11 +1379,11 @@ Is there anything you would add?`
       description: 'Trial in Örebro and Västerås is finished. Decision on six plants by the board.',
     });
     const meeting = w.name(
-      'norrvik-rollout',
+      'norrhaga-rollout',
       w.meeting([elsa], {
         at,
         minutes: 45,
-        title: 'Norrvik Foods: rollout plan',
+        title: 'Norrhaga Foods: rollout plan',
         body: `Elsa Norling. Order of the four plants, information for the union, page for the board on ${c.day(board)}.`,
         booked: c.ago(9, '10:30'),
       })
@@ -1409,7 +1409,7 @@ Could you write down three sentences on that before ${c.weekday(at)}, so that I 
         why: `Everything depends on the board meeting on ${c.day(board)}. The email gives Elsa a small task that only she can do and makes the page better than one written by a supplier.`,
       },
       parts: {
-        hook: 'Norrvik runs six plants, and two of them have tested the software for six weeks.',
+        hook: 'Norrhaga runs six plants, and two of them have tested the software for six weeks.',
         pain: 'overtime in one plant while the next one has people to spare',
         task: 'the plant rota',
         topic: 'the plan for the other four plants',
@@ -1468,19 +1468,19 @@ Could you write down three sentences on that before ${c.weekday(at)}, so that I 
     w.answer('prep-account', meeting.id, {
       account_brief: {
         company_overview:
-          'Norrvik Foods makes frozen and chilled food for supermarkets in Scandinavia. Six plants in central Sweden, about 1,200 employees, three shifts on most lines.',
+          'Norrhaga Foods makes frozen and chilled food for supermarkets in Scandinavia. Six plants in central Sweden, about 1,200 employees, three shifts on most lines.',
         recent_signals: [
           {
             headline: 'New line for ready meals in Västerås',
             date: c.iso(c.ago(27, '09:00')),
             relevance: 'More shifts in one of the two trial plants. The overtime figure should be checked again after the start.',
-            url: 'https://www.norrvik.example/news/new-line',
+            url: 'https://www.norrhaga.example/news/new-line',
           },
           {
             headline: 'Half-year report names labour cost as the main pressure',
             date: c.iso(c.ago(63, '09:00')),
             relevance: 'The board already has the topic on its list. Overtime is the part they can influence.',
-            url: 'https://www.norrvik.example/investors/half-year-report',
+            url: 'https://www.norrhaga.example/investors/half-year-report',
           },
         ],
       },
@@ -1508,8 +1508,8 @@ Could you write down three sentences on that before ${c.weekday(at)}, so that I 
         pacing: `The deal is ${c.daysSince(c.ago(80, '11:00'))} days old, six weeks of it trial. That is normal for six plants and a board decision.`,
       },
       stakeholder_map: [
-        { name: 'Elsa Norling', role: 'Head of Production Planning', email: 'elsa.norling@norrvik.example', category: 'champion', presence: 'Runs the trial and prepares the page for the board.' },
-        { name: 'Gunnel Hedman', role: 'Chief Operating Officer', email: 'gunnel.hedman@norrvik.example', category: 'decision_maker', presence: `In the demo on ${c.day(c.ago(80, '09:00'))}. Presents the result to the board.` },
+        { name: 'Elsa Norling', role: 'Head of Production Planning', email: 'elsa.norling@norrhaga.example', category: 'champion', presence: 'Runs the trial and prepares the page for the board.' },
+        { name: 'Gunnel Hedman', role: 'Chief Operating Officer', email: 'gunnel.hedman@norrhaga.example', category: 'decision_maker', presence: `In the demo on ${c.day(c.ago(80, '09:00'))}. Presents the result to the board.` },
       ],
       positive_signals: [
         { date: c.iso(result), what: 'Overtime fell by 14% in both plants together.', read: 'This is the number Gunnel asked for.' },

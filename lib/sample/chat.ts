@@ -90,7 +90,7 @@ export function sampleChatAnswer(question: string): SampleChatAnswer {
 
 **Ellerwick**, £30,720, demo done. Helen Ashdown wants a pilot before her board meets on ${c.day(c.workday(8, '09:00'))}. The plan is still with you. Send it today.
 
-**Norrvik Foods**, £46,800, trial finished with 14% less overtime. The board decides on ${c.day(c.workday(9, '09:00'))}. Agree the order of the four plants with Elsa Norling first.
+**Norrhaga Foods**, £46,800, trial finished with 14% less overtime. The board decides on ${c.day(c.workday(9, '09:00'))}. Agree the order of the four plants with Elsa Norling first.
 
 I'd leave Juniper Lane until the CFO is involved.`,
     };

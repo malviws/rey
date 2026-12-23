@@ -34,7 +34,7 @@ export function ellerwick(w: World): void {
 
 A care home can't leave a night shift open. So somebody calls an agency, and the agency knows that you have no choice.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. Open shifts go to your own people first, across all homes.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. Open shifts go to your own people first, across all homes.
 
 Who decides at Ellerwick when an agency is called?`,
     { opened: c.ago(21, '07:30') }
@@ -102,7 +102,7 @@ Helen`
     at: demo,
     minutes: 54,
     people: [helen, femi],
-    colleagues: ['theo.brandvold@tarnwick.example'],
+    colleagues: ['theo.brandvold@tamberwick.example'],
     overview:
       'Demo with one week from Wrengarth House. Femi filled a missing night shift himself and tried to leave two new carers alone at night, which the system refused. Helen proposed a pilot in two homes before the board meets. Open: the rule for new carers in the first six weeks, and who enters qualifications.',
   });
@@ -249,7 +249,7 @@ export function juniperLane(w: World): void {
 
 A class without a trainer is cancelled an hour before it starts, and 20 members remember it. With 22 studios that must happen every week.
 
-At Tarnwick we make shift-planning software for companies with hourly staff on several sites. A substitute with the right certificate is found in minutes.
+At Tamberwick we make shift-planning software for companies with hourly staff on several sites. A substitute with the right certificate is found in minutes.
 
 Who looks for substitutes at Juniper Lane today?`,
     { opened: c.ago(19, '14:15') }
