@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { withPresentSettings } from './cache';
 import { getConfig, logError, type AppConfig } from './config';
 import { friendlyError } from './errors';
 import { checkLocalRequest } from './local';
@@ -36,7 +37,7 @@ export function apiRoute<P = Record<string, string>>(scope: string, handler: Han
     const blocked = guard(req);
     if (blocked) return blocked;
     try {
-      return await handler(req, { params: await ctx.params, config: getConfig() });
+      return await withPresentSettings(async () => handler(req, { params: await ctx.params, config: getConfig() }));
     } catch (e) {
       return errorResponse(e, scope);
     }

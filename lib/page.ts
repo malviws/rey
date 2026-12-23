@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
+import { withPresentSettings } from './cache';
 import { getConfig, getMode, logError, type AppConfig } from './config';
 import { friendlyError, type FriendlyError } from './errors';
 import { isLocalHost } from './local';
@@ -20,7 +21,7 @@ export async function loadPage<T>(
   load: () => Promise<T>
 ): Promise<{ data: T; error?: undefined } | { data?: undefined; error: FriendlyError }> {
   try {
-    return { data: await load() };
+    return { data: await withPresentSettings(load) };
   } catch (e) {
     logError(scope, e);
     return { error: friendlyError(e) };
